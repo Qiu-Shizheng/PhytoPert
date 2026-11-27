@@ -17,13 +17,7 @@ PhytoPert predicts how gene expression changes in a cell type for which you have
 
 For each gene, PhytoPert returns two changes relative to the target control: **mean log-normalised expression** and **the fraction of cells expressing the gene**. The outputs are population averages. Gene, functional-program and cell-context components show how the model adjusts the measured responses for the target population.
 
-```mermaid
-flowchart LR
-    C["Target cell type<br/>control cells"] --> P["PhytoPert"]
-    S["Other cell types<br/>matched treated and control cells"] --> P
-    P --> E["Change in mean expression"]
-    P --> D["Change in fraction expressing"]
-```
+[![PhytoPert averages predictions from a gene-vector operator and a gene-descriptor operator. Each combines measured support responses with gene, program and target cell-type corrections.](docs/assets/architecture.svg)](docs/architecture.md)
 
 The checkpoint contains 100,820 parameters and uses 3,597 Arabidopsis genes in a fixed order. The 2,050-gene primary scoring panel is a subset of this vocabulary. Both the command-line and Python examples run on CPU.
 

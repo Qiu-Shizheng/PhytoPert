@@ -1,6 +1,6 @@
 # Architecture and training
 
-![PhytoPert architecture](assets/architecture.svg)
+![Control profiles from the target cell type and paired measurements from support cell types enter parallel response operators. Each operator adjusts the support mean and constrains the resulting treated state.](assets/architecture.svg)
 
 PhytoPert combines two conditional neural response operators with equal weight. One uses a learned 16-dimensional gene embedding. The other encodes 15 descriptors: membership in 12 functional gene sets, two training-control summary features and one training-response scale feature. Its descriptor projection has 16 outputs.
 
