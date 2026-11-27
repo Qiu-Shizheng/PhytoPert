@@ -17,7 +17,7 @@ PhytoPert predicts population-level Arabidopsis perturbation responses given a q
 
 The included collection contains 404,473 profiles and 317 eligible response units. These profile counts describe the included subsets, not total cells in the original deposits. MS dilution changes the complete growth medium and is not a specific nutrient-starvation experiment.
 
-The released checkpoint is the model fitted on the combined collection for application use. Published study-exclusion comparisons use separately fitted checkpoints. Evaluating the released combined-data checkpoint on its training studies does not reproduce held-study evaluation.
+The released checkpoint is the model fitted on the combined collection for application use. Study-exclusion comparisons use separate checkpoints fitted after withholding the study being scored.
 
 ## Evaluated settings
 

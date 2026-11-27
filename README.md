@@ -2,9 +2,9 @@
 
 # PhytoPert
 
-**Predicting plant perturbation responses across cell populations**
+**Predicting unmeasured perturbation responses across Arabidopsis cell types**
 
-[User guide](docs/user-guide.md) · [Model card](docs/model-card.md) · [Architecture](docs/architecture.md) · [Weights](checkpoints/arabidopsis)
+[User guide](docs/user-guide.md) · [Model card](docs/model-card.md) · [Architecture](docs/architecture.md) · [Arabidopsis checkpoint](checkpoints/arabidopsis) · [Download the model and examples](https://github.com/Qiu-Shizheng/PhytoPert/releases/download/v1.0.1/PhytoPert-v1.0.1.zip)
 
 ![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB)
 ![Framework](https://img.shields.io/badge/PyTorch-2.1%2B-EE4C2C)
@@ -13,20 +13,19 @@
 
 </div>
 
-PhytoPert predicts how an unmeasured plant cell population responds to an intervention, using its control state and responses measured in other cell populations exposed to the **same intervention**. It combines gene, functional-program and cell-context modules in a compact neural model.
+PhytoPert predicts how gene expression changes in a cell type for which you have untreated cells. Supply the target cell type’s control profile and matched control and treated samples from other cell types exposed to the same intervention. The released model was trained for *Arabidopsis thaliana*.
 
-For each gene, PhytoPert predicts the change in **mean log-normalised expression** and **expressing-cell fraction**. Its additive components help users examine how measured responses and learned corrections contribute to a prediction.
+For each gene, PhytoPert returns two changes relative to the target control: **mean log-normalised expression** and **the fraction of cells expressing the gene**. The outputs are population averages. Gene, functional-program and cell-context components show how the model adjusts the measured responses for the target population.
 
-<p align="center"><img src="docs/assets/architecture.svg" alt="PhytoPert model architecture" width="900"></p>
+```mermaid
+flowchart LR
+    C["Target cell type<br/>control cells"] --> P["PhytoPert"]
+    S["Other cell types<br/>matched treated and control cells"] --> P
+    P --> E["Change in mean expression"]
+    P --> D["Change in fraction expressing"]
+```
 
-### What you can do
-
-- Extend a partially measured perturbation experiment to additional cell populations.
-- Predict response magnitude and direction with limited support-cell sampling.
-- Rank genes for targeted expression measurements.
-- Inspect gene, functional-program and cell-context contributions.
-
-The released checkpoint is trained for **Arabidopsis thaliana**, uses **3,597 genes** and contains **100,820 parameters** across two complementary operators. The primary evaluation panel contains 2,050 genes. CPU inference is supported.
+The checkpoint contains 100,820 parameters and uses 3,597 Arabidopsis genes in a fixed order. The 2,050-gene primary scoring panel is a subset of this vocabulary. Both the command-line and Python examples run on CPU.
 
 ### Quick start
 
@@ -37,9 +36,16 @@ python -m pip install -e .
 python examples/predict_real.py --output real_predictions
 ```
 
-This runs four real-data examples from the epidermal BRI1 restoration and root hypoxia studies. It saves per-gene response tables, verifies predictions against the supplied references and records the checks in `real_predictions/verification.json`. Model weights and example inputs are included. Inference does not download anything.
+This command writes four per-gene CSV files, four prediction archives and a verification report in `real_predictions/`. Each CSV contains predicted changes for one target cell type. `verification.json` records the comparison against the bundled model outputs.
 
-Read the [real-data example guide](examples/data/README.md) for study provenance and input details. `python examples/predict.py` provides a separate synthetic-count example of preprocessing your own data.
+| Root experiment | Target cell types | Original counts and annotations |
+|---|---|---|
+| Epidermal BRI1 restoration | Atrichoblast, columella | [GSE212230](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE212230) |
+| Root hypoxia | Atrichoblast, columella | [GSE308672](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308672) |
+
+The [worked examples](examples/data/README.md) identify the measured cell types for each prediction and show how to read out a gene. To use your own raw counts, see the [user guide](docs/user-guide.md) and the [preprocessing example](examples/predict.py).
+
+### Python inference
 
 ```python
 from phytopert import PhytoPert
@@ -70,7 +76,7 @@ The output includes ordered gene identifiers, two-channel responses, an availabi
 
 ### Architecture
 
-Two response operators use complementary gene representations: learned gene embeddings and biological descriptors. Each combines the measured mean support response with gene, functional-program and cell-context corrections. Functional modules pool and redistribute information through 12 fixed Gene Ontology gene sets. Both operators constrain the predicted treated state to feasible ranges before equal averaging.
+Two response operators use complementary gene representations. One learns gene embeddings and the other encodes biological descriptors. Each combines the measured mean support response with gene, functional-program and cell-context corrections. Functional modules pool and redistribute information through 12 fixed Gene Ontology gene sets. Both operators constrain the predicted treated state to feasible ranges before equal averaging.
 
 The model uses control states and measured support responses. Its supported task is conditional prediction of population-level perturbation responses. See the [model card](docs/model-card.md) for training data, evaluation scope and interpretation.
 
