@@ -9,17 +9,15 @@ These files contain aggregate inputs from two public *Arabidopsis thaliana* root
 | `hypoxia_1_inputs.npz` | Atrichoblast | Pericycle, xylem, trichoblast |
 | `hypoxia_2_inputs.npz` | Columella | Cortex, procambium, endodermis |
 
-The restoration examples compare epidermal BRI1 receptor restoration with its receptor-deficient control. The hypoxia examples compare roots exposed to 4% oxygen for four hours with roots at 21% oxygen. The original studies provide the full expression data and annotations. [BRI1 restoration, GSE212230](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE212230) · [Hypoxia, GSE308672](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308672)
+The restoration examples compare epidermal BRI1 receptor restoration with its receptor-deficient control. The hypoxia examples compare roots exposed to 4% oxygen for four hours with roots at 21% oxygen. Cite the original studies when reusing these data. [BRI1 restoration, GSE212230](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE212230) · [Hypoxia, GSE308672](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE308672)
 
-`manifest.json` identifies the query and support cell types, sample labels, population sizes, array filenames and checksums. The examples are the first two distinct query contexts in each study's fixed K = 3 evaluation plan, using all eligible support cells. They were selected by plan order.
+`manifest.json` identifies the query and support cell types, sample labels, population sizes, array filenames and checksums.
 
 ## Contents
 
-- `*_inputs.npz`: query control, support controls, support effects, gene-availability mask and sampling covariance. Query treated outcomes are excluded.
+- `*_inputs.npz`: query control, support controls, support effects, gene-availability mask and sampling covariance.
 - `*_reference.npz`: model predictions, ordered genes, evaluation-panel positions and additive components.
 - `manifest.json`: biological metadata and file-integrity checks.
-
-The reference arrays are **model predictions**, not observed treated expression. They verify numerical reproducibility of inference. Full application-level accuracy is evaluated across all query contexts and support draws in the manuscript.
 
 Run all four examples from the repository:
 
@@ -27,7 +25,7 @@ Run all four examples from the repository:
 python examples/predict_real.py --output real_predictions
 ```
 
-No network access is needed for inference after installation. The script verifies file checksums, compares outputs with reference predictions, and writes per-gene CSV files and NPZ predictions. Positive expression responses indicate increased mean log1p CP10k expression; detection responses describe changes in the expressing-cell fraction.
+The script runs offline after installation, compares each prediction with its reference, and writes per-gene CSV files and NPZ predictions. Positive expression responses indicate increased mean log1p CP10k expression. Detection responses give the change in the fraction of cells expressing a gene.
 
 ## Read out one prediction
 
@@ -45,7 +43,3 @@ print(round(float(pgb1["detection_response"]), 3))
 ```
 
 The checkpoint gives `True`, `0.332` and `0.168` for this example. These are model outputs for this particular set of three support cell types. The first change is measured in mean log1p(CP10k) units. The second corresponds to a predicted increase of 16.8 percentage points in the fraction of cells expressing PGB1. For a ranked gene list, keep available genes and rank the absolute expression responses. To restrict the list to the primary scoring panel, use the `primary_positions` array in the corresponding prediction archive.
-
-## Attribution
-
-The input summaries derive from the original public expression datasets linked above. Please cite the corresponding original studies through their GEO records when reusing the data. These summaries do not replace the full study deposits or their annotations. The repository's MIT licence covers its software and model weights; original study data retain their respective terms.

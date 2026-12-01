@@ -72,7 +72,7 @@ The output includes ordered gene identifiers, two-channel responses, an availabi
 
 Two response operators use complementary gene representations. One learns gene embeddings and the other encodes biological descriptors. Each combines the measured mean support response with gene, functional-program and cell-context corrections. Functional modules pool and redistribute information through 12 fixed Gene Ontology gene sets. Both operators constrain the predicted treated state to feasible ranges before equal averaging.
 
-The model uses control states and measured support responses. Its supported task is conditional prediction of population-level perturbation responses. See the [model card](docs/model-card.md) for training data, evaluation scope and interpretation.
+The [model card](docs/model-card.md) describes the training studies and root applications.
 
 ### Repository contents
 
