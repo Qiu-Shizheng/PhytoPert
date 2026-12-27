@@ -1,0 +1,15 @@
+replicate	cell_type	input_control	disjoint_control	total_control
+R1	Atrichoblast	32	399	431
+R1	Columella	32	30	62
+R1	Cortex	32	168	200
+R1	LRC	32	545	577
+R1	Pericycle	32	356	388
+R1	Procambium	32	416	448
+R1	Trichoblast	32	565	597
+R2	Atrichoblast	32	1144	1176
+R2	Columella	32	18	50
+R2	Cortex	32	912	944
+R2	LRC	32	835	867
+R2	Pericycle	32	693	725
+R2	Procambium	32	637	669
+R2	Trichoblast	32	2719	2751

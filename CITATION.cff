@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite the PhytoPert software and specify the release used."
+title: "PhytoPert: predicting transcriptional responses to perturbation across plant cell types and species"
+type: software
+authors:
+  - name: "PhytoPert contributors"
+version: "1.1.0"
+date-released: "2026-12-27"
+url: "https://github.com/Qiu-Shizheng/PhytoPert"
+repository-code: "https://github.com/Qiu-Shizheng/PhytoPert"
+license: MIT

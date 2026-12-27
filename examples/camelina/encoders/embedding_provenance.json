@@ -1,0 +1,32 @@
+{
+  "scPlantLLM": {
+    "feature_sha256": "3a975e73f6230dccf8bcb10eb4735e45b6a9f949d2bdc2e99ba5ac5ad66b45b4",
+    "feature_dimension": 512,
+    "matched_control_endpoints": 14,
+    "feature_record_sha256": "ad6734eaac01638726835b5dbe9b1226ea304b0689c97be7cf3f03cb9aad90bc"
+  },
+  "UCE": {
+    "feature_sha256": "206515548512d341c14a7dbb159e3d703fd64449c22e9caab794c0f81d6c89da",
+    "feature_dimension": 1280,
+    "matched_control_endpoints": 14,
+    "feature_record_sha256": "b01cc9a65645c5eb1373c8056740910bd6ac71a04142a49a354e515c4e6f9160"
+  },
+  "scAraFM": {
+    "feature_sha256": "b0ccb1af8a68fdbd6d097e74edf5d6f1a80f456f3055fb8691227d3ae8ee6f7f",
+    "feature_dimension": 200,
+    "matched_control_endpoints": 14,
+    "feature_record_sha256": "c9dec0a3312dc5083b52a9b81110052c4f4e371e12d898310e55e064240559d2"
+  },
+  "scPlantAnnotate": {
+    "feature_sha256": "e9679434259094d529f6cc3060d1ff0cf637227583746b79e0dac1da1f1d9660",
+    "feature_dimension": 128,
+    "matched_control_endpoints": 14,
+    "feature_record_sha256": "7156ad40d41bed9299742797dd292a84bf229a14b9b9bdfd687ce8a7b9b17e73"
+  },
+  "TranscriptFormer": {
+    "feature_sha256": "758cdc5869d858e46ed9c1b477ed49f26efe73a8df87302da535c7f9206e748e",
+    "feature_dimension": 2048,
+    "matched_control_endpoints": 14,
+    "feature_record_sha256": "1d131cfd43704d15b85432cfcd10ec66aa78ec6e5e37263768b7906de47b6a50"
+  }
+}
